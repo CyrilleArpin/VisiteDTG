@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b5c8f"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Visite DTG">
+<title>Visite DTG</title>
+<style>
+:root{--bg:#f3f5f7;--sf:#fff;--tx:#17212b;--mu:#5a6a78;--ln:#d8dfe5;--pr:#0b5c8f;--pt:#fff;--ok:#2e7d32;--wa:#b26a00;--er:#c62828;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10161b;--sf:#1a232b;--tx:#e8eef3;--mu:#9aabb9;--ln:#2d3944;--pr:#5db3ea;--pt:#06202f;--ok:#66bb6a;--wa:#ffb74d;--er:#ef5350;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#10161b;--sf:#1a232b;--tx:#e8eef3;--mu:#9aabb9;--ln:#2d3944;--pr:#5db3ea;--pt:#06202f;--ok:#66bb6a;--wa:#ffb74d;--er:#ef5350;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--sf);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--sf);border-bottom:1px solid var(--ln);padding:10px 16px}
+header b{font-size:18px}header small{display:block;color:var(--mu)}
+main{max-width:720px;margin:0 auto;padding:14px 16px 150px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;background:var(--sf);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav a{flex:1;text-align:center;padding:13px 4px;color:var(--mu);text-decoration:none;font-weight:600}
+nav a.on{color:var(--pr);box-shadow:inset 0 3px var(--pr)}
+h2{font-size:20px;margin:6px 0 12px}
+label{display:block;margin:0 0 12px;font-size:14px;color:var(--mu);font-weight:600}
+input,select,textarea{display:block;width:100%;margin-top:4px;padding:11px 12px;font:inherit;font-size:16px;color:var(--tx);background:var(--sf);border:1px solid var(--ln);border-radius:10px}
+textarea{resize:vertical}
+button{font:inherit;font-weight:600;min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid var(--ln);background:var(--sf);color:var(--tx);cursor:pointer}
+button.p{background:var(--pr);color:var(--pt);border-color:var(--pr)}
+button.l{border:0;background:none;color:var(--er)}
+:focus-visible{outline:3px solid var(--pr);outline-offset:2px}
+.cd{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px;margin:0 0 10px;cursor:pointer}
+.cd p{margin:6px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}
+.pl span{display:inline-block;margin:6px 6px 0 0;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;border:1px solid var(--c,var(--ln));color:var(--c,var(--mu))}
+.th{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.th div{position:relative}.th img{width:68px;height:68px;object-fit:cover;border-radius:8px;display:block}
+.th button{position:absolute;top:-6px;right:-6px;min-height:26px;width:26px;padding:0;border-radius:50%;background:var(--er);color:#fff;border:0}
+.ov{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;padding:env(safe-area-inset-top,0px) 16px env(safe-area-inset-bottom,0px)}
+.ov>div{max-width:720px;margin:0 auto;padding:12px 0 40px}
+.bar,.rw{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:0 0 12px}
+.rw button{flex:1}
+.fab{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:15;display:flex;gap:10px}
+.fab button{box-shadow:0 2px 8px rgba(0,0,0,.3);border-radius:99px;padding:12px 18px}
+.ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ch button{min-height:36px;padding:4px 10px;font-weight:500}
+#cm{position:fixed;inset:0;z-index:60;background:#000;display:flex;flex-direction:column}#cm[hidden]{display:none}#cv{flex:1;min-height:0;width:100%;object-fit:cover;background:#000}
+#cb{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(16px,env(safe-area-inset-left,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px));background:#000}
+#cb button{min-width:96px;background:#222;color:#fff;border-color:#444}#cb .p{background:#0b5c8f;border-color:#0b5c8f}
+#sh{width:72px;height:72px;min-width:72px!important;border-radius:50%;background:#fff!important;border:5px solid #888!important;padding:0}
+.mu{color:var(--mu);font-size:14px}.ok{color:var(--ok)}.er{color:var(--er)}.wa{color:var(--wa)}
+#ms{position:fixed;left:16px;right:16px;bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:50;background:var(--tx);color:var(--bg);padding:11px 14px;border-radius:10px;display:none}
+</style></head><body>
+<header><b>Visite DTG / PPT</b><small id="sub"></small></header>
+<main id="v"></main>
+<nav><a href="#remarques">Remarques</a><a href="#fiche">Fiche</a><a href="#export">Export</a></nav>
+<div id="md"></div>
+<div id="cm" hidden><video id="cv" playsinline muted autoplay></video><div id="cb"><button data-a="camx">Annuler</button><button id="sh" data-a="snap" aria-label="Prendre la photo"></button><button class="p" data-a="camok" id="co">Terminé</button></div></div><div id="ms" role="status"></div>
+<input type="file" id="fc" accept="image/*" capture="environment" hidden>
+<input type="file" id="fg" accept="image/*" multiple hidden>
+<input type="file" id="ft" accept=".xlsx" hidden>
+<script>
+const R=[["3.0","Description des immeubles"],["3.1","Structure et gros œuvre"],["3.1.1","Fondations et interaction avec le sol"],["3.1.2","Murs porteurs"],["3.1.3","Planchers"],["3.1.4","Éléments porteurs particuliers"],["3.1.5","Escaliers structurels  "],["3.2","Façades et enveloppe"],["3.2.1","Façades"],["3.2.2","Menuiseries extérieures"],["3.2.3","Occultations"],["3.2.4","Balcons, loggias et terrasses"],["3.2.5","Garde-corps et éléments rapportés  "],["3.3","Toitures"],["3.3.1","Charpente"],["3.3.2","Couverture"],["3.3.3","Étanchéité"],["3.3.4","Zinguerie et EP"],["3.3.5","Éléments émergents"],["3.3.6","Isolation et ventilation des combles  "],["3.4","Sous-sols, caves, garages et locaux annexes"],["3.4.1","Sous-sols, caves, garages et locaux annexes détail"],["3.5","Parties communes intérieures"],["3.5.1","Hall / porche"],["3.5.2","Circulations"],["3.5.3","Escaliers"],["3.5.4","Locaux communs"],["3.5.5","Locaux techniques  "],["3.6","Réseaux et équipements techniques"],["3.6.1","Électricité – courants forts"],["3.6.2","Courants faibles"],["3.6.3","Éclairage"],["3.6.4","Eau potable"],["3.6.5","ECS"],["3.6.6","EU/EV"],["3.6.7","EP"],["3.6.8","Gaz"],["3.6.9","Chauffage"],["3.6.10","Ventilation"],["3.6.11","Climatisation / PAC"],["3.6.12","Ascenseur"],["3.6.13","Autres équipements  "],["3.7","Sécurité et accessibilité"],["3.7.1","Sécurité incendie"],["3.7.2","Sécurité des personnes"],["3.7.3","Accessibilité  "],["3.8","Espaces extérieurs et VRD"],["3.8.1","Voiries et cheminements"],["3.8.2","Espaces extérieurs"],["3.8.3","Réseaux extérieurs"],["3.8.4","Ouvrages extérieurs"],["3.8.5","Gestion des eaux  "],["3.9","Cadre de vie et nuisances"],["3.9.1","Acoustique"],["3.9.2","Qualité d'usage"],["3.9.3","Entretien général  "],["3.10","Synthèse de l'état apparent et préconisations"]],D_={"3.1.1":{"p":["Fondations apparentes ou accessibles","Terrassements et mouvements de terrain","Tassements / affaissements","Glissements / instabilités","Ruissellement au droit du bâtiment","Drainage périphérique lorsqu'il est identifiable","Présence d'humidité liée au sol","Désordres affectant les fondations","Ouvrages de soutènement associés"],"n":["À ne pas faire : transformer cette rubrique en étude géotechnique. On relève les indices visibles et les risques apparents."]},"3.1.2":{"p":["Murs périphériques","Refends","Maçonneries","Béton","Pierre","Ossature éventuelle","Fissures","Lézardes","Déformations","Déversements","Éclatement / corrosion des armatures","Dégradations liées à l'humidité"],"n":[]},"3.1.3":{"p":["Plancher bas","Planchers intermédiaires","Plancher haut","Nature apparente","Flèches / déformations","Fissurations","Dégradations","Humidité","Corrosion éventuelle"],"n":[]},"3.1.4":{"p":["Poteaux","Poutres","Voiles","Linteaux","Structures métalliques","Structures bois","Ouvrages particuliers"],"n":[]},"3.1.5":{"p":["Escaliers béton","Escaliers bois","Escaliers métalliques","Fixations","Déformations","Fissurations","État apparent"],"n":[]},"3.2.1":{"p":["Maçonnerie","Pierre","Béton","Enduits","Bardages","Joints","Revêtements","Fissures","Décollements","Éclats","Déformations","Salissures","Végétation","Traces d'humidité","Remontées capillaires","Infiltrations"],"n":[]},"3.2.2":{"p":["Fenêtres","Portes-fenêtres","Portes extérieures","Châssis","Vitrages","Joints","Étanchéité à l'air/eau apparente","État des dormants","Corrosion","Déformations","Fixations"],"n":[]},"3.2.3":{"p":["Volets","Persiennes","Stores","Brise-soleil","Volets roulants","Ferrures","Motorisations"],"n":[]},"3.2.4":{"p":["Dalles","Sous-faces","Nez de dalle","Étanchéité","Revêtements","Joints","Évacuations EP","Fissurations","Éclats de béton","Corrosion"],"n":[]},"3.2.5":{"p":["Garde-corps","Barres d'appui","Fixations","Pare-vues","Auvents","Marquises","Enseignes","Équipements fixés aux façades","Risque de chute d'éléments"],"n":[]},"3.3.1":{"p":["Charpente bois","Charpente métallique","Éléments porteurs","Déformations","Flèches","Humidité","Attaques biologiques","Corrosion","Assemblages"],"n":[]},"3.3.2":{"p":["Tuiles","Ardoises","Lauzes","Bac acier","Zinc","Étanchéité","Fixations","Joints","Faîtage","Rives"],"n":[]},"3.3.3":{"p":["Membrane","Relevés","Protection","Joints","Évacuations","Trop-pleins","Points singuliers"],"n":[]},"3.3.4":{"p":["Gouttières","Chéneaux","Descentes","Noues","Dauphins","Naissances","Rejets","Regards"],"n":[]},"3.3.5":{"p":["Souches","Conduits","Fenêtres de toit","Châssis","Édificules","Antennes","Panneaux solaires","Équipements techniques"],"n":[]},"3.3.6":{"p":["Isolation","État apparent","Épaisseur estimée","Continuité","Ponts thermiques apparents","Ventilation des combles","Écrans sous toiture","Trappes","Passages de réseaux"],"n":[]},"3.4.1":{"p":["Caves","Garages","Parkings","Locaux techniques","Locaux compteurs","Locaux poubelles","Locaux vélos","Locaux communs","Murs enterrés","Sols","Plafonds","Fissures","Humidité","Infiltrations","Condensation","Ventilation","Portes","Fermetures","Éclairage","Escaliers","Garde-corps","Signalisation","Présence de stockage","Produits dangereux","Combustibles","Installations gaz","Risque incendie"],"n":[]},"3.5.1":{"p":["Sols","Murs","Plafonds","Revêtements","Portes","Fermetures","Éclairage","Boîtes aux lettres","Interphonie","Signalétique"],"n":[]},"3.5.2":{"p":["Sols","Murs","Plafonds","Revêtements","Éclairage","Ventilation","État général"],"n":[]},"3.5.3":{"p":["Marches","Paliers","Revêtements","Mains courantes","Garde-corps","Éclairage","État structurel","Sécurité","Escaliers","Ascenseur","Gaines","Désenfumage si applicable"],"n":[]},"3.5.4":{"p":["Local déchets","Local vélos","Local poussettes","Buanderie","Locaux techniques","Autres"],"n":[]},"3.6.1":{"p":["Branchement","Tableau général","Tableaux divisionnaires","Protections","Coupures","Différentiels visibles","Mise à la terre","Canalisations","État des appareillages","Installations des parties communes"],"m":"Examen visuel et non diagnostic électrique réglementaire, sauf mission spécifique.","n":[]},"3.6.2":{"p":["Téléphone","Fibre","TV","Interphonie","Contrôle d'accès","Réseaux de communication","Antennes"],"n":[]},"3.6.3":{"p":["Éclairage intérieur","Éclairage extérieur","Commandes","Détecteurs","Minuteries","Horloges","Éclairage de sécurité si applicable"],"n":[]},"3.6.4":{"p":["Arrivée générale","Compteur","Colonne montante","Canalisations","Robinetterie","Vannes","Réducteur de pression","Isolation","Fuites / corrosion"],"n":[]},"3.6.5":{"p":["Production","Distribution","Bouclage","Isolation","Stockage","Ballons","Équipements associés"],"n":[]},"3.6.6":{"p":["Colonnes","Collecteurs","Chutes","Ventilation primaire","Regards","Fuites","Corrosion","Bruits / vibrations visibles"],"n":[]},"3.6.7":{"p":["Collecte","Descentes","Regards","Réseaux enterrés accessibles","Rejets","Infiltration","Débordements"],"n":[]},"3.6.8":{"p":["Réseau","Colonne","Organes de coupure","Ventilation des locaux","Conduits","État apparent"],"n":["Uniquement si présent :"]},"3.6.9":{"p":["Production","Distribution","Génération","Émetteurs","Régulation","Pompes","Réseaux","Isolation","Local technique"],"n":[]},"3.6.10":{"p":["Type","Caisson","Réseaux","Gaines","Bouches","Entrées d'air","Rejet","Alimentation électrique","État apparent","Accessibilité entretien"],"n":[]},"3.6.11":{"n":["Si présente."],"p":[]},"3.6.12":{"p":["Cabine","Portes","Machinerie","Gaines","État apparent","Contrat / entretien","Dernier contrôle communiqué"],"n":["Si présent :"]},"3.6.13":{"p":["Portail","Porte de garage","Pompe de relevage","Surpresseur","VMC parking","Photovoltaïque","IRVE"],"n":[]},"3.7.1":{"p":["Accès des secours","Dégagements","Escaliers","Encloisonnement","Portes","Désenfumage","Ventilation","Locaux à risques","Traversées de parois","Calfeutrements visibles","Extincteurs si présents","Signalétique","Éclairage de sécurité si applicable","Installations gaz / chaufferie","Stockage"],"n":[]},"3.7.2":{"p":["Risque de chute","Marches","Garde-corps","Mains courantes","Éléments instables","Chutes d'éléments","Éclairage","Sols glissants","Accès aux locaux techniques"],"n":[]},"3.7.3":{"p":["Accès depuis l'extérieur","Cheminement","Entrée","Portes","Circulations","Escaliers","Ascenseur","Signalétique"],"n":[]},"3.8.1":{"p":["Voies d'accès","Trottoirs","Cheminements piétons","Revêtements","Déformations","Éclairage"],"n":[]},"3.8.2":{"p":["Terrasses communes","Cours","Jardins","Aires de stationnement"],"n":[]},"3.8.3":{"p":["Eau","EU","EP","Électricité","Gaz","Télécom"],"n":[]},"3.8.4":{"p":["Murs de soutènement","Escaliers","Rampes","Clôtures","Portails","Murets"],"n":[]},"3.8.5":{"p":["Ruissellement","Pentes","Drainage","Regards","Évacuation EP"],"n":[]},"3.9.1":{"p":["Bruit routier","Bruits équipements","Bruits de voisinage","Vibrations"],"n":["Mais attention : le DTG ne doit pas devenir un diagnostic acoustique."]},"3.9.2":{"p":["Éclairage","Ventilation","Confort d'été apparent","Odeurs","Humidité","Condensation","Fonctionnement des parties communes"],"n":[]},"3.9.3":{"p":["Propreté","Entretien","Dégradations","Végétation","Maintenance"],"n":[]}};
+const TP={'0-Générale':['État général','Points de vigilance'],'1-Description':['Nature / matériaux','Localisation','Âge ou date de réalisation'],'2-Pathologie':['Pathologie constatée','Localisation','Cause probable','Évolution / gravité'],'3-Désordre':['Désordre constaté','Localisation','Étendue (m², ml, nombre)','Cause apparente','Risque'],'4-Travaux':['Travaux préconisés','Localisation / périmètre','Quantité estimée','Étude ou diagnostic complémentaire'],'5-Commentaire':['Commentaire']};
+const clean=t=>String(t||'').split('\n').filter(l=>!/:\s*$/.test(l.trim())).join('\n').trim();
+const TY=['0-Générale','1-Description','2-Pathologie','3-Désordre','4-Travaux','5-Commentaire'],
+ET=['Bon','A surveiller','Dégradé','Urgent','Non vérifié','Peu performant','Moyen','Non conforme','Sans objet'],
+PR=['P1 - Urgent','P2 - Prioritaire','P3 - À programmer','P4 - Entretien courant'],MI=['DTG','PPT','DTG+PPT'];
+const NS='http://schemas.openxmlformats.org/spreadsheetml/2006/main',RN='http://schemas.openxmlformats.org/officeDocument/2006/relationships',SH='Saisie état apparent';
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),
+uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8),
+opt=(a,v,f)=>a.map((x,i)=>`<option value="${esc(f?f(x,i):x)}"${(f?f(x,i):x)==v?' selected':''}>${esc(f?f(x,i,1):x)}</option>`).join(''),
+slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w]+/g,'-').replace(/^-|-$/g,'').slice(0,30),
+ri=n=>R.findIndex(r=>r[0]==n),rn=n=>R[ri(n)][1].trim().replace(/'/g,'’');
+let S={f:{date:new Date().toISOString().slice(0,10),mis:'DTG'},rem:[],last:{rub:'3.0',t:'1-Description'}},P=new Map,U=new Map,cur=null,D=null,tm;
+const M={kv:new Map,ph:new Map};
+/* stockage local (IndexedDB, repli mémoire) */
+const idb=()=>new Promise(r=>{try{const q=indexedDB.open('dtg-visite',1);q.onupgradeneeded=()=>{q.result.createObjectStore('kv');q.result.createObjectStore('ph')};q.onsuccess=()=>r(q.result);q.onerror=q.onblocked=()=>r(null)}catch{r(null)}});
+const db=(s,m,f)=>new Promise(ok=>{if(!D)return ok(f(null,M[s]));try{const t=D.transaction(s,m),r=f(t.objectStore(s));t.oncomplete=()=>ok(r&&r.result);t.onerror=t.onabort=()=>ok()}catch{ok()}});
+const get=(s,k)=>db(s,'readonly',(o,m)=>m?m.get(k):o.get(k)),put=(s,k,v)=>db(s,'readwrite',(o,m)=>m?m.set(k,v):o.put(v,k)),del=(s,k)=>db(s,'readwrite',(o,m)=>m?m.delete(k):o.delete(k));
+const save=()=>{clearTimeout(tm);tm=setTimeout(()=>put('kv','s',S),250)};
+const url=id=>{if(!U.has(id)&&P.get(id))U.set(id,URL.createObjectURL(P.get(id)));return U.get(id)||''};
+const msg=(t,c=3500)=>{const m=$('#ms');m.textContent=t;m.style.display='block';clearTimeout(msg.t);msg.t=setTimeout(()=>m.style.display='none',c)};
+/* photos : réduction à 1600 px */
+async function shrink(f){let b;try{b=await createImageBitmap(f)}catch{b=await new Promise((o,k)=>{const i=new Image;i.onload=()=>o(i);i.onerror=k;i.src=URL.createObjectURL(f)})}
+const w=b.width||b.naturalWidth,h=b.height||b.naturalHeight,s=Math.min(1,1600/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext('2d').drawImage(b,0,0,c.width,c.height);
+return new Promise(o=>c.toBlob(o,'image/jpeg',.82))}
+/* ZIP minimal (lecture / écriture) */
+const T=new Uint32Array(256).map((_,i)=>{let c=i;for(let k=0;k<8;k++)c=c&1?0xEDB88320^c>>>1:c>>>1;return c>>>0}),crc=u=>{let c=-1;for(let i=0;i<u.length;i++)c=T[(c^u[i])&255]^c>>>8;return(c^-1)>>>0};
+const cs=async(u,z)=>{const s=new(z?CompressionStream:DecompressionStream)('deflate-raw'),w=s.writable.getWriter();w.write(u);w.close();return new Uint8Array(await new Response(s.readable).arrayBuffer())};
+const mk=async(nm,u,d)=>({nm,m:d?8:0,c:crc(u),z:u.length,raw:d?await cs(u,1):u});
+function unzip(b){const d=new DataView(b.buffer,b.byteOffset,b.byteLength);let e=b.length-22;while(d.getUint32(e,true)!=0x06054b50)e--;let n=d.getUint16(e+10,true),p=d.getUint32(e+16,true);const o=[];
+for(;n--;){const nl=d.getUint16(p+28,true),el=d.getUint16(p+30,true),cl=d.getUint16(p+32,true),lo=d.getUint32(p+42,true),cz=d.getUint32(p+20,true),s=lo+30+d.getUint16(lo+26,true)+d.getUint16(lo+28,true);
+o.push({nm:new TextDecoder().decode(b.subarray(p+46,p+46+nl)),m:d.getUint16(p+10,true),t:d.getUint16(p+12,true),dt:d.getUint16(p+14,true),c:d.getUint32(p+16,true),z:d.getUint32(p+24,true),raw:b.subarray(s,s+cz)});p+=46+nl+el+cl}return o}
+function zip(es){const A=[],C=[];let off=0;const te=new TextEncoder;
+for(const e of es){const nb=te.encode(e.nm),h=new DataView(new ArrayBuffer(30)),c=new DataView(new ArrayBuffer(46)),t=e.t||0,dt=e.dt||33;
+h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x800,true);h.setUint16(8,e.m,true);h.setUint16(10,t,true);h.setUint16(12,dt,true);h.setUint32(14,e.c,true);h.setUint32(18,e.raw.length,true);h.setUint32(22,e.z,true);h.setUint16(26,nb.length,true);
+c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x800,true);c.setUint16(10,e.m,true);c.setUint16(12,t,true);c.setUint16(14,dt,true);c.setUint32(16,e.c,true);c.setUint32(20,e.raw.length,true);c.setUint32(24,e.z,true);c.setUint16(28,nb.length,true);c.setUint32(42,off,true);
+A.push(new Uint8Array(h.buffer),nb,e.raw);C.push(new Uint8Array(c.buffer),nb);off+=30+nb.length+e.raw.length}
+const n=C.reduce((a,x)=>a+x.length,0),z=new DataView(new ArrayBuffer(22));z.setUint32(0,0x06054b50,true);z.setUint16(8,es.length,true);z.setUint16(10,es.length,true);z.setUint32(12,n,true);z.setUint32(16,off,true);
+return new Blob([...A,...C,new Uint8Array(z.buffer)],{type:'application/zip'})}
+/* lignes à écrire dans la feuille « Saisie état apparent » */
+function build(){const cnt={},G={},X=[],files=[],warn=[],lim={1:4,3:2,4:3};
+const rem=[...S.rem].sort((a,b)=>ri(a.rub)-ri(b.rub)||a.t.localeCompare(b.t)||a.c-b.c);
+for(const r of rem){const k=r.rub+r.t[0],g=r.t[0]=='0',first=g&&!G[r.rub],num=first?0:(cnt[k]=(cnt[k]||0)+1);
+if(lim[r.t[0]]&&num>lim[r.t[0]])warn.push(`${r.rub} ${rn(r.rub)} : ${num} remarques « ${r.t.slice(2)} », l’onglet Etat apparent n’en reprend que ${lim[r.t[0]]}.`);
+if(g&&!first&&num==1)warn.push(`${r.rub} ${rn(r.rub)} : plusieurs remarques générales, seule la première est reprise dans Etat apparent.`);
+const base=`${r.rub}_${slug(rn(r.rub))}_T${r.t[0]}${num?'-'+num:''}`,ph=r.p.map((id,i)=>{const f=`${base}_${String(i+1).padStart(2,'0')}.jpg`;files.push({f,id});return f}),
+row={n:r.rub,x:R[ri(r.rub)][1],t:r.t,num,e:r.e,k:r.t[0]=='4'?`${r.rub}.${num}`:'',tx:clean(r.tx===r.auto?'':r.tx),pr:r.pr,ph:ph.join('\n'),ids:r.p};first?G[r.rub]=row:X.push(row)}
+return{G,X,files,warn,json:{fiche:S.f,remarques:rem.map(r=>({...r,p:undefined,photos:files.filter(f=>r.p.includes(f.id)).map(f=>f.f)}))}}}
+/* remplissage du modèle Excel (édition directe du XML : mise en forme et formules conservées) */
+async function fill(buf,B,rep,opts={}){
+const es=unzip(buf),g=n=>es.find(e=>e.nm==n),tx=async n=>{const e=g(n);return new TextDecoder().decode(e.m?await cs(e.raw,0):e.raw)},Pz=s=>new DOMParser().parseFromString(s,'application/xml');
+const wbx=await tx('xl/workbook.xml'),sh=[...Pz(wbx).getElementsByTagNameNS(NS,'sheet')].find(s=>s.getAttribute('name').normalize('NFC')==SH);
+if(!sh)throw Error('Feuille « '+SH+' » introuvable dans ce fichier : choisissez le modèle DTG/PPT.');
+const rid=sh.getAttributeNS(RN,'id'),tg=[...Pz(await tx('xl/_rels/workbook.xml.rels')).getElementsByTagName('Relationship')].find(r=>r.getAttribute('Id')==rid).getAttribute('Target'),path=tg[0]=='/'?tg.slice(1):'xl/'+tg;
+const doc=Pz(await tx(path)),sd=doc.getElementsByTagNameNS(NS,'sheetData')[0],rows=new Map([...sd.children].map(r=>[+r.getAttribute('r'),r])),E=t=>doc.createElementNS(NS,t),cn=c=>c.charCodeAt(0)-64,last=Math.max(...rows.keys());
+const row=n=>{let r=rows.get(n);if(!r){r=rows.get(71).cloneNode(true);r.setAttribute('r',n);for(const x of r.children){x.setAttribute('r',x.getAttribute('r').replace(/\d+/,n));for(const k of[...x.children]){if(k.localName=='v'||k.localName=='is')x.removeChild(k);else if(k.localName=='f')k.textContent=k.textContent.replace(/B71/,'B'+n)}x.removeAttribute('t')}sd.appendChild(r);rows.set(n,r)}return r};
+const cell=(n,c,mkc)=>{const r=row(n),ref=c+n;let x=[...r.children].find(k=>k.getAttribute('r')==ref);if(!x&&mkc){x=E('c');x.setAttribute('r',ref);r.insertBefore(x,[...r.children].find(k=>cn(k.getAttribute('r'))>cn(c))||null)}return x};
+const set=(n,c,v)=>{const x=cell(n,c,v!==''&&v!=null);if(!x)return;for(const k of[...x.children])x.removeChild(k);x.removeAttribute('t');if(v===''||v==null)return;
+if(typeof v=='number'){E('v');const e=E('v');e.textContent=v;x.append(e)}else{x.setAttribute('t','inlineStr');const i=E('is'),t=E('t');t.textContent=v.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'');t.setAttributeNS('http://www.w3.org/XML/1998/namespace','xml:space','preserve');i.append(t);x.append(i)}};
+const num=n=>{const a=cell(n,'A',1),f=[...a.children].find(k=>k.localName=='f');return f};
+const f=S.f,d=f.date?new Date(f.date+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'';
+[['B3',f.copro],['B4',f.client],['B5',f.adr],['B6',d&&d[0].toUpperCase()+d.slice(1)],['B7',f.int],['B8',f.an],['B9',f.lots!==''&&f.lots!=null&&!isNaN(f.lots)?+f.lots:f.lots],['B10',f.mis]].forEach(([r,v])=>set(+r.slice(1),r[0],v));
+if(rep){for(let n=14;n<=70;n++)'EFGHIJ'.split('').forEach(c=>set(n,c,''));for(let n=71;n<=last;n++)'BCDEFGHIJ'.split('').forEach(c=>set(n,c,''))}
+const emb=!!(opts.pics&&opts.P),L=(s,w)=>String(s||'').split('\n').reduce((a,l)=>a+Math.max(1,Math.ceil(l.length/w)),0),hh=(n,o,m)=>{const r=row(n),h=Math.min(409,Math.max(30,m||0,15*Math.max(L(o.tx,36),L(emb?'':o.ph,36))+6));if(!(+r.getAttribute('ht')>=h)){r.setAttribute('ht',h);r.setAttribute('customHeight','1')}};
+const pics=[],wr=(n,o)=>{set(n,'E',o.e);set(n,'F',o.k);set(n,'G',o.tx);set(n,'H',o.pr);const ids=emb?o.ids.slice(0,12):[];set(n,'I',ids.length?'':o.ph);set(n,'J','');if(ids.length)pics.push({n,ids});hh(n,o,ids.length?(Math.ceil(ids.length/2)*100+4)*.75:0)};
+R.forEach(([c],i)=>{if(B.G[c])wr(14+i,B.G[c])});
+const used=n=>{const x=cell(n,'B');return x&&[...x.children].some(k=>k.localName=='v'||k.localName=='is')};let n=71;
+for(const o of B.X){while(used(n))n++;set(n,'B',o.x);set(n,'C',o.t);set(n,'D',o.num);wr(n,o);const a=cell(n,'A',1);let fm=[...a.children].find(k=>k.localName=='f');if(!fm){fm=E('f');fm.textContent=`VLOOKUP(B${n},Paramètres!$C$2:$D$100,2,0)`;a.append(fm)}for(const k of[...a.children])if(k.localName=='v')a.removeChild(k);const v=E('v');v.textContent=o.n;a.append(v);a.setAttribute('t','str')}
+const extra=[],P=opts.P,enc=new TextEncoder,hd='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n';let ctx=null,relPath=null,relXml=null;
+if(pics.length){if(doc.getElementsByTagNameNS(NS,'drawing').length)throw Error('Cette feuille contient déjà un dessin : choisissez « Noms de fichiers ».');
+const BW=128,BH=96,E9=9525,AN='http://schemas.openxmlformats.org/drawingml/2006/main',XD='http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing';let k=0,an='',rl='';
+for(const q of pics)for(let i=0;i<q.ids.length;i++){const bl=P.get(q.ids[i]);if(!bl)continue;const bm=await createImageBitmap(bl),sc=Math.min(BW/bm.width,BH/bm.height),w=Math.round(bm.width*sc),h=Math.round(bm.height*sc);if(bm.close)bm.close();k++;
+const x=4+(i%2)*(BW+4)+Math.round((BW-w)/2),y=2+Math.floor(i/2)*(BH+4)+Math.round((BH-h)/2);
+extra.push(await mk(`xl/media/dtgphoto${k}.jpeg`,new Uint8Array(await bl.arrayBuffer()),0));
+rl+=`<Relationship Id="rId${k}" Type="${RN}/image" Target="../media/dtgphoto${k}.jpeg"/>`;
+an+=`<xdr:oneCellAnchor><xdr:from><xdr:col>8</xdr:col><xdr:colOff>${x*E9}</xdr:colOff><xdr:row>${q.n-1}</xdr:row><xdr:rowOff>${y*E9}</xdr:rowOff></xdr:from><xdr:ext cx="${w*E9}" cy="${h*E9}"/><xdr:pic><xdr:nvPicPr><xdr:cNvPr id="${k+1}" name="Photo ${k}"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr><xdr:blipFill><a:blip r:embed="rId${k}"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill><xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${w*E9}" cy="${h*E9}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:oneCellAnchor>`}
+extra.push(await mk('xl/drawings/drawingDtg1.xml',enc.encode(`${hd}<xdr:wsDr xmlns:xdr="${XD}" xmlns:a="${AN}" xmlns:r="${RN}">${an}</xdr:wsDr>`),1));
+extra.push(await mk('xl/drawings/_rels/drawingDtg1.xml.rels',enc.encode(`${hd}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${rl}</Relationships>`),1));
+const dr=E('drawing');dr.setAttributeNS(RN,'r:id','rIdDtg1');const kids=[...doc.documentElement.children],aft=kids.filter(c=>['pageMargins','pageSetup','headerFooter','rowBreaks','colBreaks','ignoredErrors'].includes(c.localName)).pop(),ext=kids.find(c=>c.localName=='extLst');
+if(aft)aft.after(dr);else doc.documentElement.insertBefore(dr,ext||null);
+const di=path.lastIndexOf('/')+1;relPath=path.slice(0,di)+'_rels/'+path.slice(di)+'.rels';const rr='<Relationship Id="rIdDtg1" Type="'+RN+'/drawing" Target="../drawings/drawingDtg1.xml"/>',ex=g(relPath);
+relXml=ex?(await tx(relPath)).replace('</Relationships>',rr+'</Relationships>'):hd+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+rr+'</Relationships>';
+ctx=(await tx('[Content_Types].xml')).replace(/<Types[^>]*>/,m=>m+(/Extension="jpeg"/i.test(m)?'':'')+'<Override PartName="/xl/drawings/drawingDtg1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>');
+if(!/Extension="jpe?g"/i.test(ctx))ctx=ctx.replace(/<Types[^>]*>/,m=>m+'<Default Extension="jpeg" ContentType="image/jpeg"/>')}
+const mx=Math.max(...rows.keys()),dm=doc.getElementsByTagNameNS(NS,'dimension')[0];if(dm)dm.setAttribute('ref','A1:J'+mx);
+const xml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n'+new XMLSerializer().serializeToString(doc.documentElement),
+w2=wbx.replace(/<calcPr([^>]*?)\/>/,(m,a)=>/fullCalcOnLoad/.test(a)?m:`<calcPr${a} fullCalcOnLoad="1"/>`),te=new TextEncoder,out=[];
+for(const e of es)out.push(e.nm==path?await mk(e.nm,te.encode(xml),1):e.nm=='xl/workbook.xml'?await mk(e.nm,te.encode(w2),1):ctx&&e.nm=='[Content_Types].xml'?await mk(e.nm,te.encode(ctx),1):relPath&&e.nm==relPath?await mk(e.nm,te.encode(relXml),1):e);
+if(relPath&&!g(relPath))out.push(await mk(relPath,te.encode(relXml),1));out.push(...extra);
+return new Uint8Array(await zip(out).arrayBuffer())}
+async function dl(blob,name){try{const d=await window.claude?.use('downloads');if(d){await d.save({filename:name,data:blob});return 1}}catch(e){if(e&&e.code=='declined')return 0;if(e&&e.code=='host_unavailable'){msg('Enregistrement impossible dans cette application : ouvrez la page dans un navigateur.',7000);return 0}}
+const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},5000);return 1}
+async function exp(full){const tpl=await get('kv','tpl');if(!tpl)return msg('Choisissez d’abord le modèle Excel.');const btn=$('#ex');btn&&(btn.disabled=true);
+try{const B=build(),x=await fill(new Uint8Array(tpl),B,$('#rp').checked,{pics:$('#pm').value=='cells',P}),nm=slug(S.f.copro||'visite'),dt=S.f.date||'';
+if(!full){await dl(new Blob([x],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),`Saisie_etat_apparent_${nm}_${dt}.xlsx`);return}
+const es=[await mk(`Saisie_etat_apparent_${nm}_${dt}.xlsx`,x,0)];
+for(const f of B.files)es.push(await mk('photos/'+f.f,new Uint8Array(await P.get(f.id).arrayBuffer()),0));
+es.push(await mk('visite.json',new TextEncoder().encode(JSON.stringify(B.json,null,1)),1));
+if(await dl(zip(es),`Visite_${nm}_${dt}.zip`))msg('Export terminé.')}catch(e){msg('Erreur : '+e.message,8000)}finally{btn&&(btn.disabled=false)}}
+/* écrans */
+const ec=e=>({Bon:'--ok','A surveiller':'--wa','Dégradé':'--wa',Urgent:'--er','Non conforme':'--er','Peu performant':'--wa',Moyen:'--wa'}[e]||'--mu');
+const ths=r=>r.p.map((id,i)=>`<div><img src="${url(id)}" alt="Photo ${i+1}">${cur?`<button data-a="dp" data-i="${i}" aria-label="Supprimer la photo ${i+1}">×</button>`:''}</div>`).join('');
+function view(){const h=location.hash.slice(1)||'remarques';$('#sub').textContent=S.f.copro||'';document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash=='#'+h));const v=$('#v');
+if(h=='fiche'){const f=S.f,i=(k,l,t='text',x='')=>`<label>${l}<input data-f="${k}" type="${t}" ${x} value="${esc(f[k])}"></label>`;
+v.innerHTML=`<h2>Fiche de visite</h2>${i('copro','Copropriété')}${i('client','Nom du client')}${i('adr','Adresse')}${i('date','Date de visite','date')}${i('int','Intervenant')}${i('an','Année de construction','text','placeholder="ex. Avant 1949"')}${i('lots','Nombre de lots','number','inputmode="numeric" min="0"')}<label>Type de mission<select data-f="mis">${opt(MI,f.mis)}</select></label><p class="mu">Tout est enregistré sur cet appareil au fil de la saisie.</p>`}
+else if(h=='export'){const n=S.rem.length,np=S.rem.reduce((a,r)=>a+r.p.length,0),B=build();
+v.innerHTML=`<h2>Export vers Excel</h2><p>${n} remarque${n>1?'s':''}, ${np} photo${np>1?'s':''}.</p>
+<div class="cd" style="cursor:default"><b>Modèle Excel</b><p id="tp" class="mu">Vérification…</p><button data-a="tpl" style="margin-top:8px">Choisir le modèle (.xlsx)</button></div>
+<label style="display:flex;gap:10px;align-items:center"><input id="rp" type="checkbox" checked style="width:22px;margin:0">Remplacer le contenu existant des lignes de saisie</label>
+${B.warn.length?`<div class="cd wa" style="cursor:default"><b>À vérifier</b>${B.warn.map(w=>`<p>${esc(w)}</p>`).join('')}</div>`:''}
+<label>Photos dans l’Excel<select id="pm"><option value="cells">Incrustées dans les cellules (colonne Photo(s))</option><option value="names">Noms de fichiers (photos dans le zip)</option></select></label>
+<div class="rw"><button id="ex" class="p" data-a="zip">Excel + photos (.zip)</button><button data-a="xl">Excel seul</button></div>
+<p class="mu">Le .zip contient le modèle rempli, un dossier photos et visite.json. Jusqu’à 12 photos par remarque sont incrustées ; les suivantes restent dans le zip.</p>`;
+get('kv','tpl').then(t=>{const e=$('#tp');if(e)e.innerHTML=t?`<span class="ok">Modèle chargé ✓</span> ${esc(S.tpl||'')}`:'Aucun modèle chargé : indispensable pour exporter.'})}
+else{const f=S.fl||'',L=S.rem.filter(r=>!f||r.rub==f).sort((a,b)=>ri(a.rub)-ri(b.rub)||a.c-b.c);
+v.innerHTML=`<label>Rubrique<select data-a="flt"><option value="">Toutes (${S.rem.length})</option>${opt(R,f,(r,i,l)=>l?r[0]+' '+rn(r[0]):r[0])}</select></label>`+
+(L.length?L.map(r=>`<div class="cd" data-a="ed" data-id="${r.id}"><b>${esc(r.rub)} ${esc(rn(r.rub))}</b><div class="pl"><span>${esc(r.t)}</span>${r.e?`<span style="--c:var(${ec(r.e)})">${esc(r.e)}</span>`:''}${r.pr?`<span>${esc(r.pr)}</span>`:''}</div>${r.tx?`<p>${esc(r.tx)}</p>`:''}<div class="th">${ths({p:r.p.slice(0,5)})}</div></div>`).join(''):`<p class="mu">Aucune remarque. Touchez « Photo » pour partir d’une photo, ou « + Remarque ».</p>`)+
+`<div class="fab"><button data-a="cam">Photo</button><button class="p" data-a="new">+ Remarque</button></div>`}}
+const tpl=r=>{const ls=(TP[r.t]||[]).map(l=>l+' : ');if(r.t[0]=='4'&&S.f.mis!='DTG')ls.push('Échéance (0-3 / 3-8 / 8-10 ans) : ');const d=D_[r.rub];if(r.t[0]=='0'&&d&&d.m)ls.push('Mention : '+d.m);return ls.join('\n')};
+const autoTpl=r=>{if(!r.tx||r.tx===r.auto){r.auto=tpl(r);r.tx=r.auto}};
+function pts(r){const e=$('#pt');if(!e)return;const d=D_[r.rub];if(!d||!d.p.length){e.innerHTML='';return}
+e.innerHTML=`<details class="cd" style="cursor:default"><summary><b>Points à observer</b> <span class="mu">(${d.p.length}) : touchez pour ajouter au texte</span></summary>${d.n.map(n=>`<p class="mu" style="display:block">${esc(n)}</p>`).join('')}<div class="ch">${d.p.map((x,i)=>`<button data-a="chip" data-i="${i}">${esc(x)}</button>`).join('')}</div></details>`}
+function editor(id){const r=S.rem.find(x=>x.id==id);cur=id;autoTpl(r);
+$('#md').innerHTML=`<div class="ov"><div><div class="bar"><b>Remarque</b><button class="p" data-a="ok">Terminé</button></div>
+<label>Rubrique / élément<select data-r="rub">${opt(R,r.rub,(x,i,l)=>l?x[0]+' '+rn(x[0]):x[0])}</select></label>
+<label>Type de remarque<select data-r="t">${opt(TY,r.t)}</select></label>
+<div id="pt"></div>
+<label>État<select data-r="e"><option value="">—</option>${opt(ET,r.e)}</select></label>
+<label>Priorité<select data-r="pr"><option value="">—</option>${opt(PR,r.pr)}</select></label>
+<label>Texte<textarea data-r="tx" rows="5" placeholder="Constat, localisation… (micro du clavier pour dicter)">${esc(r.tx)}</textarea></label>
+<div class="mu">Photo(s)</div><div class="th" id="th">${ths(r)}</div>
+<div class="rw"><button data-a="cam">Prendre une photo</button><button data-a="gal">Galerie</button></div>
+<button class="l" data-a="rm">Supprimer la remarque</button></div></div>`;pts(r)}
+const mkr=(p)=>{const r={id:uid(),c:Date.now(),rub:S.last.rub,t:S.last.t,e:'',pr:'',tx:'',p:[],...p};S.rem.push(r);return r};
+function close(){const r=S.rem.find(x=>x.id==cur);if(r&&(!r.tx||r.tx===r.auto)&&!r.p.length&&!r.e&&!r.pr)S.rem.splice(S.rem.indexOf(r),1);cur=null;$('#md').innerHTML='';save();view()}
+let stream=null,shots=[];
+const updCam=()=>{$('#co').textContent=shots.length?'Terminé ('+shots.length+')':'Terminé'};
+async function openCam(){const md=navigator.mediaDevices;if(!md||!md.getUserMedia)return $('#fc').click();
+try{stream=await md.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1440}},audio:false})}catch(e){msg('Caméra indisponible ici : ouverture du sélecteur de photos.',4000);try{$('#fc').click()}catch{}return}
+shots=[];updCam();const v=$('#cv');v.srcObject=stream;$('#cm').hidden=false;try{await v.play()}catch{}}
+function stopCam(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;const v=$('#cv');v.srcObject=null;$('#cm').hidden=true;shots=[]}
+function snap(){const v=$('#cv');if(!v.videoWidth)return;const s=Math.min(1,1600/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas');c.width=Math.round(v.videoWidth*s);c.height=Math.round(v.videoHeight*s);c.getContext('2d').drawImage(v,0,0,c.width,c.height);
+c.toBlob(b=>{if(b){shots.push(b);updCam();const f=$('#cv');f.style.opacity=.3;setTimeout(()=>f.style.opacity=1,90)}},'image/jpeg',.85)}
+async function addPh(files){let r=S.rem.find(x=>x.id==cur);const nw=!r;if(nw)r=mkr();cur=r.id;
+for(const f of files){try{const b=await shrink(f),id=uid();P.set(id,b);await put('ph',id,b);r.p.push(id)}catch{msg('Photo illisible.')}}save();if(nw||!$('#md').firstChild)editor(r.id);else $('#th').innerHTML=ths(r)}
+document.addEventListener('click',async e=>{const a=e.target.closest('[data-a]');if(!a||a.tagName=='SELECT')return;const k=a.dataset.a,r=S.rem.find(x=>x.id==cur);
+if(k=='new'){editor(mkr().id)}else if(k=='ed')editor(a.dataset.id);else if(k=='ok')close();
+else if(k=='cam'){if(!$('#md').firstChild)cur=null;openCam()}else if(k=='snap')snap();else if(k=='camx')stopCam();else if(k=='camok'){const b=shots;stopCam();if(b.length)addPh(b)}else if(k=='gal')$('#fg').click();
+else if(k=='dp'){const id=r.p.splice(+a.dataset.i,1)[0];P.delete(id);URL.revokeObjectURL(U.get(id));U.delete(id);del('ph',id);save();$('#th').innerHTML=ths(r)}
+else if(k=='rm'){if(a.dataset.c){r.p.forEach(id=>del('ph',id));S.rem.splice(S.rem.indexOf(r),1);cur=null;$('#md').innerHTML='';save();view()}else{a.dataset.c=1;a.textContent='Confirmer la suppression'}}
+else if(k=='chip'){const it=((D_[r.rub]||{}).p||[])[+a.dataset.i],ta=$('[data-r=tx]');r.tx=(r.tx&&!r.tx.endsWith('\n')?r.tx+'\n':r.tx||'')+it+' : ';ta.value=r.tx;ta.focus();ta.setSelectionRange(r.tx.length,r.tx.length);save()}else if(k=='tpl')$('#ft').click();else if(k=='zip')exp(1);else if(k=='xl')exp(0)});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.a=='flt'){S.fl=t.value;save();view()}else if(t.dataset.r){const r=S.rem.find(x=>x.id==cur);r[t.dataset.r]=t.value;if(t.dataset.r=='rub'||t.dataset.r=='t'){S.last={rub:r.rub,t:r.t};autoTpl(r);$('[data-r=tx]').value=r.tx;pts(r)}save()}});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.f){S.f[t.dataset.f]=t.value;$('#sub').textContent=S.f.copro||'';save()}else if(t.dataset.r=='tx'){S.rem.find(x=>x.id==cur).tx=t.value;save()}});
+$('#fc').onchange=$('#fg').onchange=e=>{const fs=[...e.target.files];e.target.value='';if(fs.length)addPh(fs)};
+$('#ft').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const b=await f.arrayBuffer();try{await fill(new Uint8Array(b),{G:{},X:[]},0);await put('kv','tpl',b);S.tpl=f.name;save();msg('Modèle chargé.');view()}catch(x){msg(x.message,7000)}};
+addEventListener('hashchange',view);
+try{if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch{}
+(async()=>{D=await idb();const s=await get('kv','s');if(s)S=Object.assign(S,s);for(const r of S.rem)for(const id of r.p)P.set(id,await get('ph',id));view()})();
+</script></body></html>
