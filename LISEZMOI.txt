@@ -1,0 +1,25 @@
+VISITE DTG / PPT - application installable (PWA)
+================================================
+Contenu : index.html (l'application), manifest.webmanifest, sw.js (fonctionnement hors ligne), icon-192.png, icon-512.png.
+
+POURQUOI IL FAUT L'HEBERGER
+  L'appareil photo n'est autorise par les telephones que pour une page en HTTPS. Ouvrir index.html depuis le
+  stockage du telephone ne suffit pas. Il faut donc mettre le dossier sur un hebergement web gratuit,
+  une seule fois. Les donnees saisies restent ensuite sur le telephone.
+
+HEBERGER (au choix)
+  1. Netlify Drop : aller sur app.netlify.com/drop et glisser-deposer le dossier VisiteDTG. Netlify donne
+     une adresse https://... a ouvrir sur le telephone.
+  2. GitHub Pages : creer un depot, y mettre les fichiers, activer Pages dans Settings > Pages.
+  3. Tout autre hebergement web (le vôtre) : copier les fichiers a la racine d'un dossier en HTTPS.
+
+INSTALLER SUR LE TELEPHONE / LA TABLETTE
+  Android (Chrome)  : ouvrir l'adresse, menu (3 points) > "Installer l'application" ou "Ajouter a l'ecran d'accueil".
+  iPhone / iPad     : ouvrir l'adresse dans Safari, bouton Partager > "Sur l'ecran d'accueil".
+  Une fois installee, l'application se lance comme n'importe quelle autre et marche sans reseau.
+
+UTILISATION
+  - Fiche : renseigner la copropriete, le client, etc.
+  - Remarques : "Photo" ouvre l'appareil photo (plusieurs photos de suite possibles), "+ Remarque" cree une remarque.
+  - Export : choisir une fois le modele DTG_PPT .xlsx, puis exporter l'Excel (photos dans les cellules) ou le zip.
+  - Les remarques et photos sont gardees sur l'appareil. Ne videz pas les donnees du navigateur avant d'avoir exporte.
